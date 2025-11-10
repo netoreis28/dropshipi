@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Loja Dropship - Template</title>
+  <style>
+    :root{--accent:#0b74de;--bg:#f6f7fb}
+    body{font-family:Inter,Segoe UI,Arial;background:var(--bg);margin:0;padding:24px}
+    .container{max-width:1100px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between}
+    h1{margin:0;font-size:20px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:20px}
+    .card{background:#fff;border-radius:12px;padding:12px;box-shadow:0 6px 18px rgba(12,24,40,.06);display:flex;flex-direction:column}
+    .thumb{height:160px;border-radius:8px;background:#e9eef7;display:flex;align-items:center;justify-content:center;font-size:13px;color:#556}
+    .title{font-weight:600;margin:10px 0 6px}
+    .price{color:var(--accent);font-weight:700}
+    .meta{font-size:13px;color:#667}
+    .btn{margin-top:auto;padding:10px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+    .search{margin-left:20px;padding:8px;border-radius:10px;border:1px solid #dfe7f6}
+    footer{margin-top:30px;font-size:13px;color:#556}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>LojaDrops — Produtos em alta (template)</h1>
+      <div>
+        <input id="search" class="search" placeholder="Buscar produto..." />
+      </div>
+    </header>
+
+    <section class="grid" id="products"></section>
+
+    <footer>
+      Template gerado automaticamente — pronto para conectar a um app de dropshipping (CJDropshipping/AliExpress/CJ). Exporte o HTML ou copie o código para sua loja Shopify/Shoplazza.
+    </footer>
+  </div>
+
+  <script>
+    // Lista de produtos pré-minerados (títulos, descrições curtas, margem estimada)
+    const products = [
+      {id:1,title:'Wireless Portable Mini Printer',price:39.90,source:'CJDropshipping / Minea',desc:'Impressora térmica portátil — ideal para etiquetas, stickers e planners.',img:'https://placehold.co/400x300?text=Mini+Printer'},
+      {id:2,title:'Mini Projector portátil',price:69.90,source:'AutoDS / CJ',desc:'Projetor compacto para home cinema e apresentações rápidas.',img:'https://placehold.co/400x300?text=Mini+Projector'},
+      {id:3,title:'2-in-1 Silicone Face Brush',price:12.90,source:'Tradelle / AliExpress',desc:'Escova facial de silicone para limpeza e massagem — alto índice de conversão.',img:'https://placehold.co/400x300?text=Face+Brush'},
+      {id:4,title:'Fitness Resistance Bands (set)',price:14.90,source:'AutoDS / Minea',desc:'Conjunto de elásticos de resistência para treinos em casa — nicho evergreen.',img:'https://placehold.co/400x300?text=Resistance+Bands'},
+      {id:5,title:'Smart Plug Wi‑Fi',price:18.90,source:'SellerLabs / Amazon data',desc:'Tomada inteligente com controle por app — tendência em smart home.',img:'https://placehold.co/400x300?text=Smart+Plug'},
+      {id:6,title:'Reusable Food Storage Bags (eco)',price:11.90,source:'SellerLabs / Shopify',desc:'Bolsas reutilizáveis para cozinha — apelo sustentável.',img:'https://placehold.co/400x300?text=Eco+Bags'},
+      {id:7,title:'Wireless Handheld Vacuum',price:59.90,source:'AutoDS / CJ',desc:'Mini aspirador sem fio portátil para casa e carro.',img:'https://placehold.co/400x300?text=Handheld+Vacuum'},
+      {id:8,title:'Pet Scratching Pad / Cat Toy',price:9.90,source:'Salehoo / AliExpress',desc:'Acessório para gatos — alta procura e baixo frete.',img:'https://placehold.co/400x300?text=Cat+Pad'},
+      {id:9,title:'Aroma / Scent Necklace (viral)',price:8.90,source:'Tradelle / Minea',desc:'Colar aromático com refil — produto viral de baixa concorrência.',img:'https://placehold.co/400x300?text=Aroma+Necklace'},
+      {id:10,title:'Portable Phone Tripod & Ring Light',price:16.90,source:'Minea / Shopify',desc:'Tripé com ring light para criadores de conteúdo e TikTokers.',img:'https://placehold.co/400x300?text=Tripod+Ring+Light'}
+    ];
+
+    const grid = document.getElementById('products');
+    const render = (list) => {
+      grid.innerHTML = '';
+      list.forEach(p=>{
+        const el = document.createElement('div'); el.className='card';
+        el.innerHTML = `
+          <div class='thumb'><img src='${p.img}' alt='' style='max-width:100%;border-radius:8px'></div>
+          <div class='title'>${p.title}</div>
+          <div class='meta'>${p.desc}</div>
+          <div style='margin-top:8px'><span class='price'>R$ ${p.price.toFixed(2)}</span></div>
+          <button class='btn' onclick='add(${p.id})'>Adicionar ao carrinho</button>
+        `;
+        grid.appendChild(el);
+      })
+    }
+
+    function add(id){
+      const p = products.find(x=>x.id===id);
+      alert(p.title + ' adicionado ao carrinho (simulação)');
+    }
+
+    document.getElementById('search').addEventListener('input', (e)=>{
+      const q = e.target.value.toLowerCase();
+      render(products.filter(p=>p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
+    })
+
+    // Inicializa
+    render(products);
+
+    // Export helpers (developer): gera JSON para integrar com Shopify / API
+    window.exportProductsJSON = () => JSON.stringify(products, null, 2);
+  </script>
+</body>
+</html>
